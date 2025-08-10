@@ -11,6 +11,7 @@ namespace IsInList
     [SimpleJob(RuntimeMoniker.Net10_0)]
     [SimpleJob(RuntimeMoniker.Net80, baseline: true)]
     [SimpleJob(RuntimeMoniker.Net481)]
+    [SimpleJob(RuntimeMoniker.NativeAot10_0)]
     public class Benchmarks
     {
 
@@ -38,7 +39,18 @@ namespace IsInList
         {
             return keys.Count(key => key.IsInReadOnly(1, 3, 7));
         }
+        [Benchmark]
+        public int IsInReadOnlyConstrained()
+        {
+            return keys.Count(key => key.IsInReadOnlyConstrained(1, 3, 7));
+        }
 
+        [Benchmark]
+        public int IsInSpan()
+        {
+            return keys.Count(key => key.IsInSpanContains(1, 3, 7));
+        }
+        
         [Benchmark(Baseline = true)]
         public int Contains()
         {

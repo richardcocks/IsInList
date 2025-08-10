@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Numerics;
 
 public static class IsInValues
 {
@@ -8,14 +10,6 @@ public static class IsInValues
         foreach (T val in values)
         {
             if (val.Equals(obj)) return true;
-        }
-        return false;
-    }
-    public static bool IsIn<T>(this T obj, IComparer comparer, params T[] values)
-    {
-        foreach (T val in values)
-        {
-            if (comparer.Compare(obj, val) == 0) return true;
         }
         return false;
     }
@@ -28,12 +22,18 @@ public static class IsInValues
         }
         return false;
     }
-    public static bool IsInReadOnly<T>(this T obj, IComparer comparer, params ReadOnlySpan<T> values)
+    public static bool IsInReadOnlyConstrained<T>(this T obj, params ReadOnlySpan<T> values)
+        where T : IEquatable<T>
     {
         foreach (T val in values)
         {
-            if (comparer.Compare(obj, val) == 0) return true;
+            if (val.Equals(obj)) return true;
         }
         return false;
+    }
+    public static bool IsInSpanContains<T>(this T obj, params ReadOnlySpan<T> values)
+        where T : IEquatable<T>
+    {
+        return values.IndexOf(obj) > 0;
     }
 }
