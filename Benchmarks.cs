@@ -46,6 +46,13 @@ namespace IsInList
         }
 
         [Benchmark]
+        public int ContainsWithOneArray()
+        {
+            int[] containsArray = [1, 3, 7];
+            return keys.Count(key => containsArray.Contains(key));
+        }
+
+        [Benchmark]
         public int WithIf()
         {
             return keys.Count(key => key == 1 || key == 3 || key == 7);
